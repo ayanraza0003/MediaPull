@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [v1.1.0] - 2026-12-31
+
+### Added
+
+* Cancel button to stop active downloads cleanly (`DownloadCancelled`)
+* Selectable MP3 bitrate chips (`320k`, `192k`, `128k`) persisted in settings
+* Clear button in the URL bar and dedicated readable error card
+* FFmpeg detection status indicator in the footer and `yt-dlp`/FFmpeg versions in About
+* Post-processor status messages (`Converting audio to MP3...`, `Merging video and audio...`)
+* Shared backend utility module (`backend/utils.py`) and FFmpeg detection helper (`backend/ffmpeg.py`)
+
+### Fixed
+
+* Real MP3 conversion using `FFmpegExtractAudio` (removed forced `merge_output_format: "mp4"` in audio mode and fixed `[MP3-<bitrate>k]` output naming)
+* Preview quality filtering no longer drops VP9/AV1 (`webm`) 1080p/1440p/4K streams while still preferring H.264/MP4 when tied
+* Added `Best` format fallback for Instagram and extractors without standard height metadata
+* Moved preview and thumbnail fetching to a background thread with request IDs to prevent UI freezing and stale results
+* Wired up `SettingsManager` using `%APPDATA%\AyanDownloaderPro\config.json` so installed builds can persist settings
+* Fixed stale `selected_format` / `selected_quality` across URL and mode switches
+* Fixed thumbnail play-button overlay collision and added aspect-preserving thumbnail resizing (`ImageOps.fit`)
+* Made progress and error UI callbacks thread-safe and wrapped long titles/errors cleanly
+* Updated `yt-dlp` requirement to `>=2026.12.12` and removed unused `ffmpeg-python`
+
+### Changed
+
+* Extracted theme constants and font helper into `ui/styles.py`
+* Removed empty placeholder files (`ui/preview.py`, `ui/progress.py`)
+* Excluded unnecessary `ffplay.exe` from PyInstaller bundling in `AyanDownloaderPro.spec`
+* Switched `installer.iss` from hardcoded `D:\AyanDownloaderPro` paths to relative paths and bumped version to `1.1.0`
+
+---
+
 ## [v1.0.0] - 2026-06-27
 
 ### 🎉 Initial Public Release

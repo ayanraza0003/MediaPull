@@ -1,5 +1,4 @@
-customtkinter
-yt-dlp
-pillow
-requests
-ffmpeg-python
+customtkinter>=5.2.2
+yt-dlp>=2026.12.12
+pillow>=10.0.0
+requests>=2.31.0
