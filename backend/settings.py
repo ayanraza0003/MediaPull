@@ -5,10 +5,12 @@ from backend.utils import get_app_data_dir, get_default_download_dir
 
 DEFAULT_SETTINGS = {
     "download_folder": "",
-    "theme": "dark",
-    "appearance": "dark",
+    "theme": "light",
+    "appearance": "light",
     "default_mode": "video",
     "audio_bitrate": "192",
+    "cookies_browser": "",
+    "cookies_file": "",
 }
 
 

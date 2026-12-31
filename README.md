@@ -9,7 +9,7 @@
 Fast • High Quality • Modern UI • Powered by Python
 
 [![Release](https://img.shields.io/github/v/release/ayanraza0003/MediaPull?style=for-the-badge)](https://github.com/ayanraza0003/MediaPull/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge\&logo=python)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge\&logo=python)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-purple?style=for-the-badge\&logo=windows)](https://www.microsoft.com/windows)
 
 </div>
@@ -27,7 +27,7 @@ https://github.com/ayanraza0003/MediaPull/releases/latest
 
 # 📸 Preview
 
-<img width="1920" height="1020" alt="MediaPull preview" src="https://github.com/user-attachments/assets/1c16cc97-3278-4dc6-977e-3581272470ff" />
+<img src="assets/screenshots/main.png" alt="MediaPull preview" width="820" />
 
 ---
 
@@ -39,8 +39,9 @@ https://github.com/ayanraza0003/MediaPull/releases/latest
 * 🖼️ Thumbnail preview before downloading
 * 📊 Live download progress
 * 📂 Choose download location
-* ⚡ Automatic FFmpeg integration
-* 💜 Modern CustomTkinter interface
+* ✨ Modern frosted-glass **Dynamic Media Glow** UI powered by `pywebview` (Windows Edge WebView2) that adapts its ambient glow to each thumbnail
+* 🔐 Optional Browser Cookies / `cookies.txt` settings for signed-in YouTube & Instagram access
+* ⚡ Automatic FFmpeg & JS runtime (`node` / `deno` / `bun`) detection
 * 📦 Windows installer included
 
 ---
@@ -48,7 +49,7 @@ https://github.com/ayanraza0003/MediaPull/releases/latest
 # 🛠 Built With
 
 * Python
-* CustomTkinter
+* pywebview (Edge WebView2)
 * yt-dlp
 * FFmpeg
 * Pillow
@@ -137,7 +138,7 @@ Special thanks to these open-source projects:
 
 * yt-dlp
 * FFmpeg
-* CustomTkinter
+* pywebview
 * Pillow
 
 Without them, this project would not be possible.

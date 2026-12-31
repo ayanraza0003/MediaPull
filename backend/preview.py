@@ -1,6 +1,6 @@
 from yt_dlp import YoutubeDL
 
-from backend.utils import friendly_error, is_valid_url
+from backend.utils import apply_auth_options, friendly_error, is_valid_url
 
 ALLOWED_HEIGHTS = [2160, 1440, 1080, 720, 480, 360, 240, 144]
 
@@ -27,13 +27,20 @@ class PreviewManager:
             "socket_timeout": 15,
         }
 
-    def get_info(self, url: str) -> dict:
+    def get_info(
+        self,
+        url: str,
+        cookies_from_browser: str | None = None,
+        cookies_file: str | None = None,
+    ) -> dict:
         url = (url or "").strip()
         if not is_valid_url(url):
             return {"error": "Please enter a valid URL starting with http:// or https://."}
 
         try:
-            with YoutubeDL(self.ydl_opts) as ydl:
+            opts = dict(self.ydl_opts)
+            apply_auth_options(opts, cookies_from_browser, cookies_file)
+            with YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(url, download=False)
 
             if not info:

@@ -14,6 +14,9 @@ All notable changes to this project will be documented in this file.
 * FFmpeg detection status indicator in the footer and `yt-dlp`/FFmpeg versions in About
 * Post-processor status messages (`Converting audio to MP3...`, `Merging video and audio...`)
 * Shared backend utility module (`backend/utils.py`) and FFmpeg detection helper (`backend/ffmpeg.py`)
+* New frosted-glass **Dynamic Media Glow** UI built with `pywebview` (Windows Edge WebView2) in `ui/web/` + `ui/bridge.py`, featuring a warm off-white porcelain theme, glowing gradient-stroked borders, and live thumbnail palette adaptation (`extract_palette` in `backend/thumbnail.py`)
+* Optional Browser Cookies (`Chrome`, `Edge`, `Firefox`, `Brave`) and `cookies.txt` file picker in the new Settings modal (`%APPDATA%\MediaPull\config.json`)
+* Automatic local JS runtime detection (`deno`, `node`, `bun`) passed to `yt-dlp` via `js_runtimes`
 
 ### Fixed
 
@@ -25,12 +28,14 @@ All notable changes to this project will be documented in this file.
 * Fixed stale `selected_format` / `selected_quality` across URL and mode switches
 * Fixed thumbnail play-button overlay collision and added aspect-preserving thumbnail resizing (`ImageOps.fit`)
 * Made progress and error UI callbacks thread-safe and wrapped long titles/errors cleanly
+* Improved error messages for `HTTP 429` rate-limiting, bot/sign-in verification, and locked browser cookie databases
 * Updated `yt-dlp` requirement to `>=2026.12.12` and removed unused `ffmpeg-python`
 
 ### Changed
 
 * Renamed project and application from *Ayan Downloader Pro* to **MediaPull**
-* Extracted theme constants and font helper into `ui/styles.py`
+* Replaced the legacy CustomTkinter UI (`ui/main_window.py`, `ui/styles.py`) with the `pywebview` WebView2 frontend (`ui/bridge.py`, `ui/web/`)
+* Updated `requirements.txt` and `MediaPull.spec` to bundle `pywebview`, `pythonnet`, and `ui/web`
 * Removed empty placeholder files (`ui/preview.py`, `ui/progress.py`)
 * Excluded unnecessary `ffplay.exe` from PyInstaller bundling in `MediaPull.spec`
 * Switched `installer.iss` from hardcoded paths to relative paths and bumped version to `1.1.0`

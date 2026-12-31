@@ -54,6 +54,36 @@ def get_ffmpeg_dir() -> str | None:
     return None
 
 
+def get_js_runtimes() -> dict[str, dict]:
+    """Return available JS runtimes in yt-dlp's documented js_runtimes format."""
+    runtimes: dict[str, dict] = {}
+    for name in ("deno", "node", "bun"):
+        found = shutil.which(name)
+        if found:
+            runtimes[name] = {"path": str(Path(found).resolve())}
+    return runtimes
+
+
+def apply_auth_options(
+    ydl_opts: dict,
+    cookies_from_browser: str | None = None,
+    cookies_file: str | None = None,
+) -> dict:
+    """Apply documented yt-dlp JS runtime and optional user cookie settings."""
+    js_runtimes = get_js_runtimes()
+    if js_runtimes:
+        ydl_opts["js_runtimes"] = js_runtimes
+
+    if cookies_file and Path(cookies_file).is_file():
+        ydl_opts["cookiefile"] = str(cookies_file)
+    elif cookies_from_browser:
+        browser = cookies_from_browser.strip().lower()
+        if browser in {"chrome", "edge", "firefox", "brave"}:
+            ydl_opts["cookiesfrombrowser"] = (browser,)
+
+    return ydl_opts
+
+
 def is_valid_url(url: str) -> bool:
     """Return True if the string looks like a valid http(s) URL."""
     if not url or not isinstance(url, str):
@@ -125,8 +155,14 @@ def friendly_error(error: Exception | str) -> str:
 
     if "private video" in lower or "this video is private" in lower:
         return "This media is private and cannot be accessed."
-    if "sign in to confirm" in lower or "login required" in lower or "cookies" in lower:
-        return "This media requires login or authentication on the platform."
+    if "could not copy chrome cookie database" in lower or (
+        "cookie" in lower and ("permission denied" in lower or "locked" in lower or "in use" in lower)
+    ):
+        return "Browser cookie file is locked. Close that browser or select a cookies.txt file in Settings."
+    if "http error 429" in lower or "too many requests" in lower:
+        return "Rate-limited by the platform (HTTP 429). Wait a bit or sign in via Settings → Cookies."
+    if "sign in to confirm" in lower or "login required" in lower or "use --cookies" in lower:
+        return "Platform requires sign-in verification. Enable your browser cookies or a cookies.txt file in Settings → Cookies."
     if "video unavailable" in lower or "not available" in lower:
         return "This video is unavailable or has been removed."
     if "unsupported url" in lower:

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaPull</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic Ambient Media Glow Layer -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blur-img" id="ambientThumb"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img id="appLogo" alt="MediaPull" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MediaPull</span>
+          <span class="brand-sub" id="versionTag">v1.1.0</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="status-pill" id="statusPill" data-state="ready">
+          <span class="status-dot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+        <button class="icon-btn" id="settingsBtn" title="Settings &amp; Cookies" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="aboutBtn" title="About MediaPull" aria-label="About">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Command URL Bar -->
+    <section class="url-bar glass" id="urlBar">
+      <div class="url-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+      </div>
+      <input
+        id="urlInput"
+        type="text"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="Paste a YouTube, Shorts, or Instagram link…"
+      />
+      <button class="ghost-btn hidden" id="clearBtn" title="Clear link">Clear</button>
+      <button class="paste-btn" id="pasteBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+        </svg>
+        <span>Paste</span>
+      </button>
+    </section>
+
+    <!-- Main Split Stage -->
+    <main class="stage">
+      <!-- Left: Dynamic Preview Showcase -->
+      <section class="preview-card glass">
+        <div class="thumb-stage" id="thumbStage" data-mode="empty">
+          <!-- Blurred backdrop for vertical Shorts/Reels -->
+          <div class="thumb-backdrop" id="thumbBackdrop"></div>
+
+          <!-- Empty State -->
+          <div class="state-layer empty-state" id="emptyState">
+            <div class="pulse-ring">
+              <div class="play-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.8v12.4a1 1 0 0 0 1.52.85l9.9-6.2a1 1 0 0 0 0-1.7l-9.9-6.2A1 1 0 0 0 8 5.8Z"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="empty-title">Drop in a link to ignite preview</p>
+            <div class="platform-tags">
+              <span>YouTube</span>
+              <span>Shorts</span>
+              <span>Instagram</span>
+            </div>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div class="state-layer loading-state hidden" id="loadingState">
+            <div class="shimmer-box"></div>
+            <div class="loading-chip">
+              <span class="spinner"></span>
+              <span>Reading media streams…</span>
+            </div>
+          </div>
+
+          <!-- Error / Invalid State -->
+          <div class="state-layer error-preview hidden" id="errorPreview">
+            <div class="err-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <path d="M12 8v5"></path>
+                <path d="M12 16h.01"></path>
+              </svg>
+            </div>
+            <p id="errorPreviewMsg">Could not load preview</p>
+          </div>
+
+          <!-- Loaded Thumbnail -->
+          <img id="thumbImg" class="thumb-img hidden" alt="Media thumbnail" />
+
+          <!-- Floating Badges -->
+          <div class="floating-badges hidden" id="floatingBadges">
+            <span class="badge-glass" id="platformBadge">YouTube</span>
+            <span class="badge-glass badge-mono" id="durationBadge">0:00</span>
+          </div>
+        </div>
+
+        <div class="media-meta">
+          <h2 id="mediaTitle" class="media-title is-idle">Ready when you are</h2>
+          <div class="media-sub" id="mediaSub">
+            <span id="mediaChannel">Supports HD video &amp; crisp MP3 audio</span>
+            <span class="dot-sep hidden" id="viewsSep">•</span>
+            <span id="mediaViews" class="hidden"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Controls & Action Dock -->
+      <section class="controls-card glass">
+        <div class="controls-top">
+          <!-- Segmented Format Control -->
+          <div class="field">
+            <label class="field-label">Format</label>
+            <div class="segmented" id="modeSegmented" data-active="video">
+              <div class="seg-slider"></div>
+              <button class="seg-btn active" data-mode="video" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="15" height="14" rx="2.5"></rect>
+                  <path d="m17 10 5-3v10l-5-3Z"></path>
+                </svg>
+                <span>Video · MP4</span>
+              </button>
+              <button class="seg-btn" data-mode="audio" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <span>Audio · MP3</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quality Chips -->
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" id="qualityLabel">Quality</label>
+              <span class="field-hint" id="qualityHint">Auto-picks best stream</span>
+            </div>
+            <div class="chip-grid" id="chipGrid"></div>
+          </div>
+
+          <!-- Save Location -->
+          <div class="field">
+            <label class="field-label">Save to</label>
+            <div class="folder-box">
+              <div class="folder-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"></path>
+                </svg>
+              </div>
+              <span class="folder-path" id="folderPath" title="">Downloads</span>
+              <button class="change-btn" id="browseBtn" type="button">Change</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Dock -->
+        <div class="action-dock">
+          <div class="cta-row">
+            <button class="cta-btn" id="downloadBtn" type="button">
+              <span class="cta-shine"></span>
+              <svg id="ctaIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v13"></path>
+                <path d="m7 11 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span id="ctaText">Download</span>
+            </button>
+            <button class="cancel-btn hidden" id="cancelBtn" type="button">Cancel</button>
+          </div>
+
+          <!-- Progress State -->
+          <div class="dock-state" id="progressState">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="telemetry">
+              <span id="progLabel">Idle</span>
+              <span class="mono" id="progStats">0%</span>
+            </div>
+          </div>
+
+          <!-- Success Banner -->
+          <div class="result-banner success hidden" id="successBanner">
+            <div class="res-left">
+              <span class="res-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7"></path>
+                </svg>
+              </span>
+              <span id="successText">Saved!</span>
+            </div>
+            <div class="res-actions">
+              <button class="res-btn primary" id="openFolderBtn" type="button">Open</button>
+              <button class="res-btn" id="resetBtn" type="button">Done</button>
+            </div>
+          </div>
+
+          <!-- Error Banner -->
+          <div class="result-banner error hidden" id="errorBanner">
+            <div class="res-left">
+              <span class="res-badge">!</span>
+              <span id="errorText" class="err-msg">Something went wrong</span>
+            </div>
+            <button class="res-btn" id="dismissErrorBtn" type="button">Dismiss</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left" id="ffmpegStatus">
+        <span class="ff-dot"></span>
+        <span>FFmpeg checking…</span>
+      </div>
+      <div class="footer-right mono">
+        <span id="ytdlpTag">yt-dlp</span>
+        <span class="dot-sep">·</span>
+        <span id="footerVer">v1.1.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Settings / Cookies Modal -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal-card modal-wide glass">
+      <div class="modal-head">
+        <div>
+          <h3>Settings</h3>
+          <p>Optional sign-in cookies for YouTube &amp; Instagram</p>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <label class="field-label">Browser Cookies</label>
+        <div class="cookie-grid" id="cookieBrowserGrid">
+          <button class="q-chip active" data-browser="" type="button">Off</button>
+          <button class="q-chip" data-browser="chrome" type="button">Chrome</button>
+          <button class="q-chip" data-browser="edge" type="button">Edge</button>
+          <button class="q-chip" data-browser="firefox" type="button">Firefox</button>
+          <button class="q-chip" data-browser="brave" type="button">Brave</button>
+        </div>
+        <p class="settings-note">If Chrome/Edge locks its cookie file while open, close it or choose a <code>cookies.txt</code> file below.</p>
+      </div>
+
+      <div class="settings-section">
+        <label class="field-label">cookies.txt File (overrides browser)</label>
+        <div class="folder-box">
+          <span class="folder-path" id="cookiesFilePath">None selected</span>
+          <button class="ghost-btn hidden" id="clearCookiesFileBtn" type="button">Clear</button>
+          <button class="change-btn" id="chooseCookiesFileBtn" type="button">Browse</button>
+        </div>
+      </div>
+
+      <div class="modal-rows mono">
+        <div><span>JS Runtime</span><span id="settingsJsRuntime">Checking…</span></div>
+      </div>
+
+      <div class="modal-foot">
+        <span class="settings-note">Stored locally in %APPDATA%</span>
+        <button class="paste-btn" id="closeSettingsBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div class="modal-overlay hidden" id="aboutModal">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <img id="aboutLogo" class="about-logo" alt="MediaPull" />
+        <div>
+          <h3>MediaPull</h3>
+          <p class="mono" id="aboutSub">v1.1.0 · by Ayan Raza</p>
+        </div>
+      </div>
+      <div class="modal-rows mono">
+        <div><span>Engine</span><span id="aboutYtdlp">—</span></div>
+        <div><span>FFmpeg</span><span id="aboutFfmpeg">—</span></div>
+        <div><span>UI</span><span id="aboutUi">WebView2 Glass</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="link-btn" id="githubBtn" type="button">
+          GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"></path>
+            <path d="M8 7h9v9"></path>
+          </svg>
+        </button>
+        <button class="paste-btn" id="closeAboutBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

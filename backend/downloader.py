@@ -5,7 +5,7 @@ from typing import Callable
 import yt_dlp
 
 from backend.ffmpeg import is_ffmpeg_available
-from backend.utils import get_ffmpeg_dir, is_valid_url
+from backend.utils import apply_auth_options, get_ffmpeg_dir, is_valid_url
 
 
 class DownloadCancelled(Exception):
@@ -24,6 +24,7 @@ class Downloader:
         progress_hook: Callable[[dict], None] | None = None,
         postprocessor_hook: Callable[[dict], None] | None = None,
         cookies_from_browser: str | None = None,
+        cookies_file: str | None = None,
     ):
         self.url = (url or "").strip()
         self.save_path = save_path
@@ -34,6 +35,7 @@ class Downloader:
         self.progress_hook = progress_hook
         self.postprocessor_hook = postprocessor_hook
         self.cookies_from_browser = cookies_from_browser
+        self.cookies_file = cookies_file
         self._cancelled = threading.Event()
 
     def cancel(self) -> None:
@@ -78,8 +80,7 @@ class Downloader:
         if ffmpeg_dir:
             ydl_opts["ffmpeg_location"] = ffmpeg_dir
 
-        if self.cookies_from_browser:
-            ydl_opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
+        apply_auth_options(ydl_opts, self.cookies_from_browser, self.cookies_file)
 
         if self.mode == "audio":
             if not has_ffmpeg:
