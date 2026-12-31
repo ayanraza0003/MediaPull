@@ -53,10 +53,10 @@ ctk.set_default_color_theme("dark-blue")
 AUDIO_BITRATES = ["320", "192", "128"]
 
 
-class AyanDownloaderPro(ctk.CTk):
+class MediaPull(ctk.CTk):
     def __init__(self):
         super().__init__(fg_color=BG)
-        self.title(f"Ayan Downloader Pro v{APP_VERSION}")
+        self.title(f"{APP_NAME} v{APP_VERSION}")
         self._set_icon()
 
         self.geometry("1000x730")
@@ -157,7 +157,7 @@ class AyanDownloaderPro(ctk.CTk):
         text_wrap = ctk.CTkFrame(header, fg_color="transparent")
         text_wrap.pack(side="left", anchor="w")
         ctk.CTkLabel(
-            text_wrap, text="AYAN DOWNLOADER PRO",
+            text_wrap, text="MEDIAPULL",
             font=make_font(24, "bold"), text_color=TEXT,
         ).pack(anchor="w")
         ctk.CTkLabel(
@@ -803,7 +803,7 @@ class AyanDownloaderPro(ctk.CTk):
         ).pack(side="left", padx=14)
 
         ctk.CTkLabel(
-            bar, text=f"yt-dlp {yt_dlp.version.__version__}  ·  v{APP_VERSION}  ·  Ayan Downloader Pro",
+            bar, text=f"yt-dlp {yt_dlp.version.__version__}  ·  v{APP_VERSION}  ·  {APP_NAME}",
             font=make_font(11), text_color=TEXT_MUTED,
         ).pack(side="right", padx=14)
 
@@ -980,7 +980,7 @@ class AyanDownloaderPro(ctk.CTk):
     # =================== ABOUT ===================
     def show_about(self) -> None:
         about = ctk.CTkToplevel(self)
-        about.title("About Ayan Downloader Pro")
+        about.title(f"About {APP_NAME}")
         about.geometry("420x360")
         about.resizable(False, False)
         about.configure(fg_color=SURFACE)
@@ -1015,7 +1015,7 @@ class AyanDownloaderPro(ctk.CTk):
         ).pack(pady=18)
 
         ctk.CTkLabel(
-            about, text="© 2026 Ayan Downloader Pro",
+            about, text=f"© 2026 {APP_NAME}",
             font=make_font(11), text_color=TEXT_MUTED,
         ).pack()
 

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-APP_NAME = "AyanDownloaderPro"
+APP_NAME = "MediaPull"
 APP_VERSION = "1.1.0"
 
 _ANSI_ESCAPE_RE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")

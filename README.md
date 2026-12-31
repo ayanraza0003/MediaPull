@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="AyanDownloaderPro Logo" width="180">
+<img src="assets/logo.png" alt="MediaPull Logo" width="180">
 
-# AyanDownloaderPro
+# MediaPull
 
 ### Modern YouTube & Instagram Downloader for Windows
 
 Fast • High Quality • Modern UI • Powered by Python
 
-[![Release](https://img.shields.io/github/v/release/ayanraza0003/AyanDownloaderPro?style=for-the-badge)](https://github.com/ayanraza0003/AyanDownloaderPro/releases/latest)
+[![Release](https://img.shields.io/github/v/release/ayanraza0003/MediaPull?style=for-the-badge)](https://github.com/ayanraza0003/MediaPull/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge\&logo=python)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-purple?style=for-the-badge\&logo=windows)](https://www.microsoft.com/windows)
 
@@ -21,20 +21,13 @@ Fast • High Quality • Modern UI • Powered by Python
 Download the latest version from the **Releases** page.
 
 ➡️ **Latest Release:**
-https://github.com/ayanraza0003/AyanDownloaderPro/releases/latest
+https://github.com/ayanraza0003/MediaPull/releases/latest
 
 ---
 
 # 📸 Preview
 
-<img width="1920" height="1020" alt="main" src="https://github.com/user-attachments/assets/1c16cc97-3278-4dc6-977e-3581272470ff" />
-
-
-Markdown:
-
-```markdown
-![AyanDownloaderPro](assets/screenshots/main.png)
-```
+<img width="1920" height="1020" alt="MediaPull preview" src="https://github.com/user-attachments/assets/1c16cc97-3278-4dc6-977e-3581272470ff" />
 
 ---
 
@@ -66,17 +59,17 @@ Markdown:
 
 ## Option 1 (Recommended)
 
-1. Download **AyanDownloaderPro_Setup_v1.0.0.exe**
+1. Download **MediaPull_Setup_v1.1.0.exe**
 2. Run the installer.
-3. Launch AyanDownloaderPro from the Desktop or Start Menu.
+3. Launch MediaPull from the Desktop or Start Menu.
 
 ---
 
 ## Option 2 (Run from Source)
 
 ```bash
-git clone https://github.com/ayanraza0003/AyanDownloaderPro.git
-cd AyanDownloaderPro
+git clone https://github.com/ayanraza0003/MediaPull.git
+cd MediaPull
 
 pip install -r requirements.txt
 
@@ -88,7 +81,7 @@ python main.py
 # 📂 Project Structure
 
 ```text
-AyanDownloaderPro
+MediaPull
 │
 ├── assets/
 ├── backend/
@@ -123,7 +116,7 @@ AyanDownloaderPro
 
 # ⚠ Disclaimer
 
-AyanDownloaderPro is intended for downloading content only when you have permission to do so.
+MediaPull is intended for downloading content only when you have permission to do so.
 
 Users are responsible for complying with applicable copyright laws and the terms of service of the websites they use.
 

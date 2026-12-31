@@ -21,7 +21,7 @@ All notable changes to this project will be documented in this file.
 * Preview quality filtering no longer drops VP9/AV1 (`webm`) 1080p/1440p/4K streams while still preferring H.264/MP4 when tied
 * Added `Best` format fallback for Instagram and extractors without standard height metadata
 * Moved preview and thumbnail fetching to a background thread with request IDs to prevent UI freezing and stale results
-* Wired up `SettingsManager` using `%APPDATA%\AyanDownloaderPro\config.json` so installed builds can persist settings
+* Wired up `SettingsManager` using `%APPDATA%\MediaPull\config.json` so installed builds can persist settings
 * Fixed stale `selected_format` / `selected_quality` across URL and mode switches
 * Fixed thumbnail play-button overlay collision and added aspect-preserving thumbnail resizing (`ImageOps.fit`)
 * Made progress and error UI callbacks thread-safe and wrapped long titles/errors cleanly
@@ -29,10 +29,11 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+* Renamed project and application from *Ayan Downloader Pro* to **MediaPull**
 * Extracted theme constants and font helper into `ui/styles.py`
 * Removed empty placeholder files (`ui/preview.py`, `ui/progress.py`)
-* Excluded unnecessary `ffplay.exe` from PyInstaller bundling in `AyanDownloaderPro.spec`
-* Switched `installer.iss` from hardcoded `D:\AyanDownloaderPro` paths to relative paths and bumped version to `1.1.0`
+* Excluded unnecessary `ffplay.exe` from PyInstaller bundling in `MediaPull.spec`
+* Switched `installer.iss` from hardcoded paths to relative paths and bumped version to `1.1.0`
 
 ---
 

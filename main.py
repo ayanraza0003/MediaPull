@@ -1,5 +1,5 @@
-from ui.main_window import AyanDownloaderPro
+from ui.main_window import MediaPull
 
 if __name__ == "__main__":
-    app = AyanDownloaderPro()
+    app = MediaPull()
     app.mainloop()
